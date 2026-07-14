@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANARCHY — Arquivo de Casos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" href="casos.png">
+</head>
+<body>
+
+<div class="noise-overlay"></div>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="header-mark">
+      <svg class="crest" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M50 22c-9 8-20 10-27 10 0 20 8 34 27 42 19-8 27-22 27-42-7 0-18-2-27-10z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M50 30l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z" fill="currentColor"/>
+      </svg>
+      <div class="header-text">
+        <p class="header-eyebrow" id="orgSubtitle">DIVISÃO DE CASOS ESPECIAIS &nbsp;·&nbsp; CONFIDENCIAL</p>
+        <h1 class="header-title" id="orgName">ARQUIVO&nbsp;DA&nbsp;ANARCHY</h1>
+      </div>
+    </div>
+    <div class="header-stamp">ACESSO<br>RESTRITO</div>
+  </div>
+  <p class="header-warning">⚠ Este mural contém relatórios de missões ativas. A divulgação não autorizada a não-agentes é uma violação do Estatuto da Ordem.</p>
+</header>
+
+<!-- ===== TOOLBAR ===== -->
+<div class="toolbar">
+  <div class="tab-group" id="statusTabs">
+    <button class="tab active" data-status="all">TODOS</button>
+    <button class="tab" data-status="ATIVO">ATIVOS</button>
+    <button class="tab" data-status="CONCLUÍDO">CONCLUÍDOS</button>
+    <button class="tab" data-status="COMPROMETIDO">COMPROMETIDOS</button>
+    <button class="tab" data-status="ARQUIVADO">ARQUIVADOS</button>
+  </div>
+  <div class="toolbar-right">
+    <input type="text" id="searchInput" class="search-input" placeholder="BUSCAR CASO, AGENTE OU CÓDIGO...">
+    <button class="btn-new" id="newCaseBtn">+ NOVO CASO</button>
+  </div>
+</div>
+
+<!-- ===== BOARD ===== -->
+<main class="board" id="board"></main>
+<p class="empty-state" id="emptyState" hidden>NENHUM ARQUIVO ENCONTRADO NOS REGISTROS.</p>
+
+<footer class="site-footer">
+  <p>TODOS OS ARQUIVOS SÃO PROPRIEDADE DA ANARCHY &nbsp;·&nbsp; USO INTERNO EXCLUSIVO &nbsp;·&nbsp; NÍVEL DE ACESSO: NARRADOR</p>
+</footer>
+
+<!-- ===== DOSSIER ===== -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="dossier" id="dossier">
+    <button class="dossier-close" id="closeDossier" aria-label="Fechar arquivo">✕</button>
+    <div class="stamp-flash" id="stampFlash">TOP SECRET</div>
+
+    <div class="dossier-scroll">
+      <div class="dossier-head">
+        <div class="dossier-head-left">
+          <p class="dossier-tag">FILE: [<span id="dClassification">TOP SECRET</span>]</p>
+          <div class="barcode" aria-hidden="true"></div>
+          <p class="dossier-org" id="dOrgLine">ANARCHY · DIVISÃO DE CASOS ESPECIAIS</p>
+        </div>
+        <div class="dossier-badge" id="dStatusBadge">ATIVO</div>
+      </div>
+
+      <h2 class="dossier-codename" id="dCodename">CASE_UNTITLED</h2>
+
+      <div class="dossier-meta-grid">
+        <div class="meta-col">
+          <dl class="meta-list">
+            <div><dt>ID DO CASO</dt><dd id="dId">—</dd></div>
+            <div><dt>CLASSIFICAÇÃO</dt><dd id="dClassFull">—</dd></div>
+            <div><dt>PRIORIDADE</dt><dd id="dPriority">—</dd></div>
+            <div><dt>STATUS</dt><dd id="dStatus">—</dd></div>
+            <div><dt>DATA DE ABERTURA</dt><dd id="dDate">—</dd></div>
+            <div><dt>TIPO DE ARQUIVO</dt><dd id="dType">RELATÓRIO DE MISSÃO</dd></div>
+          </dl>
+        </div>
+        <div class="meta-col meta-threat">
+          <div class="threat-box">
+            <p class="threat-label" id="dThreat">EXTREMA</p>
+            <p class="threat-caption">NÍVEL DE AMEAÇA</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dossier-body">
+        <div class="dossier-photo-col">
+          <div class="photo-frame">
+            <div class="photo-silhouette" id="dSilhouette"></div>
+            <div class="photo-stamp" id="dPhotoStamp">MISSÃO</div>
+          </div>
+          <div class="agents-block">
+            <p class="block-label">AGENTES DESIGNADOS</p>
+            <ul class="agents-list" id="dAgents"></ul>
+          </div>
+          <div class="agents-block">
+            <p class="block-label">LOCAL</p>
+            <p class="local-text" id="dLocation">—</p>
+          </div>
+        </div>
+
+        <div class="dossier-info-col">
+          <div class="info-block">
+            <p class="block-label">BRIEFING</p>
+            <p class="briefing-text" id="dBriefing">—</p>
+          </div>
+
+          <div class="info-block">
+            <p class="block-label">OBJETIVOS</p>
+            <ul class="objectives-list" id="dObjectives"></ul>
+          </div>
+
+          <div class="info-block">
+            <p class="block-label">NOTAS DO NARRADOR</p>
+            <p class="notes-text" id="dNotes">—</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dossier-footer-warn">
+        <span>⚠</span> ESTE ARQUIVO CONTÉM INFORMAÇÕES SENSÍVEIS. O ACESSO, CÓPIA OU DIVULGAÇÃO NÃO AUTORIZADA É ESTRITAMENTE PROIBIDA.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FORMULÁRIO DOS CASOS, ADICIONAR E TAUS ===== -->
+<div class="modal-backdrop" id="formBackdrop">
+  <form class="case-form" id="caseForm">
+    <div class="form-head">
+      <h3>ABRIR NOVO CASO</h3>
+      <button type="button" class="dossier-close" id="closeForm" aria-label="Fechar formulário">✕</button>
+    </div>
+
+    <div class="form-grid">
+      <label>CODINOME DA MISSÃO
+        <input type="text" name="codename" placeholder="EX: SOMBRA_NO_PORÃO" required>
+      </label>
+      <label>ID DO CASO
+        <input type="text" name="id" placeholder="EX: CASE_014" required>
+      </label>
+      <label>CLASSIFICAÇÃO
+        <select name="classification">
+          <option>CONFIDENCIAL / NÍVEL C</option>
+          <option>SIGILOSO / NÍVEL B</option>
+          <option selected>TOP SECRET / NÍVEL A</option>
+          <option>TOP SECRET / NÍVEL S</option>
+        </select>
+      </label>
+      <label>PRIORIDADE
+        <select name="priority">
+          <option>BAIXA</option>
+          <option selected>MÉDIA</option>
+          <option>ALTA</option>
+          <option>ABSOLUTA</option>
+        </select>
+      </label>
+      <label>STATUS
+        <select name="status">
+          <option selected>ATIVO</option>
+          <option>CONCLUÍDO</option>
+          <option>COMPROMETIDO</option>
+          <option>ARQUIVADO</option>
+        </select>
+      </label>
+      <label>AMEAÇA
+        <select name="threat">
+          <option>BAIXA</option>
+          <option>MODERADA</option>
+          <option selected>ALTA</option>
+          <option>EXTREMA</option>
+        </select>
+      </label>
+      <label>DATA
+        <input type="text" name="date" placeholder="EX: 20XX.07.08">
+      </label>
+      <label>LOCAL
+        <input type="text" name="location" placeholder="EX: CAMPINAS, SP — DISTRITO INDUSTRIAL">
+      </label>
+      <label>AGENTES (separados por vírgula)
+        <input type="text" name="agents" placeholder="EX: AG. ROSS, AG. VANTABLACK">
+      </label>
+    </div>
+
+    <label class="full">BRIEFING
+      <textarea name="briefing" rows="4" placeholder="Descreva o contexto da missão para os agentes..."></textarea>
+    </label>
+
+    <label class="full">OBJETIVOS (um por linha)
+      <textarea name="objectives" rows="3" placeholder="Investigar a origem do fenômeno&#10;Localizar testemunhas&#10;Reportar à Anarchy"></textarea>
+    </label>
+
+    <label class="full">NOTAS DO NARRADOR (opcional)
+      <textarea name="notes" rows="2" placeholder="Anotações privadas sobre a missão..."></textarea>
+    </label>
+
+    <div class="form-actions">
+      <button type="button" class="btn-ghost" id="cancelForm">CANCELAR</button>
+      <button type="submit" class="btn-new">SELAR E ARQUIVAR</button>
+    </div>
+  </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
