@@ -10,7 +10,7 @@ const MISSIONS_DEFAULT = [
     codename: "FAZENDEIRO_DESAPARECIDO",
     classification: "SIGILOSO / NÍVEL B",
     priority: "ALTA",
-    status: "ATIVO",
+    status: "ARQUIVADO",
     date: "2032.01.19",
     threat: "ALTA",
     location: "VALINHOS, SP — ROÇA DE SÃO MIGUEL",
@@ -21,6 +21,26 @@ const MISSIONS_DEFAULT = [
       "Descobrir o padrão de escolha da entidade",
       "Afastar a presença maligna da área, ou confiscá-la à Anarchy",
       "Estudar possíveis conexões com o caso 016",
+    ],
+    notes: ""
+  },
+
+  {
+    id: "CASE_002",
+    codename: "CHORO DE CRIANÇA",
+    classification: "SIGILOSO / NÍVEL 9",
+    priority: "ALTA",
+    status: "ATIVO",
+    date: "2032.01.18",
+    threat: "ALTA",
+    location: "LIMEIRA, SP — ABRIGO QUEIROZ",
+    agents: ["EQUIPE DE OPERAÇÕES BIGODES"],
+    briefing: "Relatos vindos de sobreviventes constam que, nas redondezas do centro de Limeira, alguma criança sempre fica para trás. Instrutores do abrigo adquiriram o costume de deixar para trás um saco de mantimentos pois de alguma maneira escutam a voz de uma criança ecoando ao fecharem as portas de suas casas. Isso soa como um chamado para a Ordem.",
+    objectives: [
+      "Mapear a situação, anotar possíveis informações sobre localização e situação da membrana",
+      "Descobrir se há alguma entidade",
+      "Buscar possível ligação com Cecília",
+      "Devolver informações à agência mais próxima",
     ],
     notes: ""
   },
